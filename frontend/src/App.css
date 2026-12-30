@@ -1,0 +1,663 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #17233f;
+  background: #f3f5fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f3f5fb;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+/* LOGIN AND SIGNUP */
+
+.login-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 45px 8%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, #536bff 0, transparent 30%),
+    radial-gradient(circle at 5% 90%, #9d65f7 0, transparent 35%),
+    linear-gradient(135deg, #101c43, #233f83 65%, #5264c8);
+}
+
+/* LEFT SIDE BRANDING */
+
+.login-container::before {
+  content: "STUDENT\A GRIEVANCE\A PORTAL";
+  white-space: pre;
+  position: absolute;
+  left: 8%;
+  top: 27%;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(34px, 4.5vw, 62px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -1.8px;
+  text-shadow: 0 8px 35px #101c4360;
+  pointer-events: none;
+}
+
+.login-container::after {
+  content: "Your Voice Matters. Your Campus Matters.";
+  position: absolute;
+  left: 8.3%;
+  top: 70%;
+  color: #dce4ff;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  pointer-events: none;
+}
+
+.login-box {
+  position: relative;
+  z-index: 2;
+  width: 440px;
+  max-width: 100%;
+  padding: 42px;
+  background: rgba(255,255,255,0.98);
+  border: 1px solid #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 25px 80px #07133455;
+}
+
+.login-box h1 {
+  color: #172b58;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 27px;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  color: #8490a8;
+  margin-bottom: 28px;
+  font-size: 14px;
+}
+
+.login-box label,
+.grievance-form label {
+  display: block;
+  color: #34415e;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+/* ALL LOGIN AND SIGNUP INPUTS */
+
+.login-box input {
+  width: 100%;
+  padding: 14px 15px;
+  margin-bottom: 21px;
+  background: #ffffff !important;
+  color: #263653 !important;
+  border: 1px solid #e1e6f0;
+  border-radius: 11px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+/* PLACEHOLDER TEXT */
+
+.login-box input::placeholder {
+  color: #8490a8 !important;
+  opacity: 1;
+}
+
+/* BROWSER AUTOFILL FIX */
+
+.login-box input:-webkit-autofill,
+.login-box input:-webkit-autofill:hover,
+.login-box input:-webkit-autofill:focus,
+.login-box input:-webkit-autofill:active {
+  -webkit-text-fill-color: #263653 !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  background-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* INPUT FOCUS */
+
+.login-box input:focus {
+  border-color: #5269ed;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 4px #5269ed15;
+}
+
+.login-box select,
+.grievance-form input,
+.grievance-form select,
+.grievance-form textarea {
+  width: 100%;
+  padding: 14px 15px;
+  margin-bottom: 21px;
+  background: #ffffff;
+  color: #263653;
+  border: 1px solid #e1e6f0;
+  border-radius: 11px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.login-box select:focus,
+.grievance-form input:focus,
+.grievance-form select:focus,
+.grievance-form textarea:focus {
+  border-color: #5269ed;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px #5269ed15;
+}
+
+.grievance-form input::placeholder,
+.grievance-form textarea::placeholder {
+  color: #8490a8;
+  opacity: 1;
+}
+
+.login-box button,
+.grievance-form button {
+  width: 100%;
+  padding: 15px;
+  color: white;
+  background: linear-gradient(110deg, #425de0, #7755df);
+  border: none;
+  border-radius: 11px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px #5367df35;
+}
+
+.login-box button:hover,
+.grievance-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px #5367df50;
+}
+
+.signup-link {
+  text-align: center;
+  margin-top: 24px;
+  color: #8490a8;
+  font-size: 14px;
+}
+
+.signup-link span {
+  color: #4d61dc;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.signup-link span:hover {
+  text-decoration: underline;
+}
+
+/* STUDENT AND ADMIN LAYOUT */
+
+.student-layout,
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f3f5fb;
+}
+
+/* SIDEBAR */
+
+.student-sidebar,
+.admin-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  min-height: 100vh;
+  padding: 32px 19px;
+  color: white;
+  background:
+    radial-gradient(circle at top right, #344e9a, transparent 40%),
+    linear-gradient(180deg, #111d40, #182b59 65%, #202e65);
+  box-shadow: 8px 0 35px #1c2c5010;
+}
+
+.student-sidebar h2,
+.admin-sidebar h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 8px 12px 35px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #ffffff20;
+  letter-spacing: -0.5px;
+}
+
+.student-sidebar h2::before,
+.admin-sidebar h2::before {
+  content: "✦";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+  color: white;
+  background: linear-gradient(135deg, #7186ff, #a16bfa);
+  border-radius: 11px;
+}
+
+.student-sidebar button,
+.admin-sidebar button {
+  width: 100%;
+  display: block;
+  padding: 15px 16px;
+  margin-bottom: 10px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #c5cee8;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.student-sidebar button::before,
+.admin-sidebar button::before {
+  display: inline-block;
+  width: 28px;
+  font-size: 16px;
+}
+
+.student-sidebar button:nth-of-type(1)::before,
+.admin-sidebar button:nth-of-type(1)::before {
+  content: "⌂";
+}
+
+.student-sidebar button:nth-of-type(2)::before {
+  content: "＋";
+}
+
+.student-sidebar button:nth-of-type(3)::before {
+  content: "▤";
+}
+
+.student-sidebar button:last-child::before,
+.admin-sidebar button:last-child::before {
+  content: "↪";
+}
+
+.student-sidebar button:hover,
+.admin-sidebar button:hover,
+.student-sidebar button:focus,
+.admin-sidebar button:focus {
+  color: white;
+  background: linear-gradient(100deg, #5268df, #7056d9);
+  border-color: #ffffff25;
+  box-shadow: 0 7px 20px #080f2c40;
+}
+
+/* MAIN CONTENT */
+
+.student-content,
+.admin-content {
+  flex: 1;
+  min-width: 0;
+  padding: 42px 48px;
+  background:
+    radial-gradient(circle at 95% 0%, #e6eaff 0, transparent 25%),
+    #f3f5fb;
+}
+
+.student-content h1,
+.admin-content h1 {
+  color: #182849;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 9px;
+}
+
+.student-content > p,
+.admin-content > p {
+  color: #8792a9;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  min-height: 165px;
+  padding: 27px;
+  border-radius: 19px;
+  background: white;
+  border: 1px solid #e9ecf5;
+  box-shadow: 0 8px 28px #26375b09;
+  transition: 0.25s;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  right: -35px;
+  top: -35px;
+  background: #e9edff;
+}
+
+.card:nth-child(2)::after {
+  background: #fff0d9;
+}
+
+.card:nth-child(3)::after {
+  background: #ddf7ed;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px #26375b15;
+}
+
+.card h3 {
+  position: relative;
+  z-index: 1;
+  color: #77839c;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.card h2 {
+  position: relative;
+  z-index: 1;
+  color: #3d56d8;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.card:nth-child(2) h2 {
+  color: #e59b32;
+}
+
+.card:nth-child(3) h2 {
+  color: #1baf7b;
+}
+
+/* CONTENT PANELS */
+
+.recent-box {
+  background: white;
+  padding: 29px;
+  border: 1px solid #e8ebf3;
+  border-radius: 19px;
+  box-shadow: 0 8px 28px #26375b09;
+  margin-bottom: 25px;
+}
+
+.recent-box h2 {
+  color: #1c2d50;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.recent-box h3 {
+  color: #34415e;
+  margin: 22px 0 10px;
+}
+
+.recent-box p {
+  color: #77839a;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+.recent-box button,
+.grievance-table button {
+  padding: 10px 18px;
+  background: #4d61dc;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.recent-box button:hover,
+.grievance-table button:hover {
+  background: #3449c4;
+  transform: translateY(-1px);
+}
+
+/* GRIEVANCE FORM */
+
+.grievance-form {
+  max-width: 850px;
+  padding: 35px;
+  background: white;
+  border: 1px solid #e7eaf3;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px #26375b0b;
+}
+
+.grievance-form h2 {
+  color: #1c2d50;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin-bottom: 25px;
+}
+
+.grievance-form textarea {
+  min-height: 110px;
+  resize: vertical;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.grievance-form input[type="file"] {
+  padding: 16px;
+  border: 2px dashed #cbd3ee;
+  background: #f8f9ff;
+  cursor: pointer;
+}
+
+.grievance-form hr,
+.recent-box hr {
+  border: 0;
+  border-top: 1px solid #edf0f6;
+  margin: 25px 0;
+}
+
+/* TABLE */
+
+.grievance-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  min-width: 650px;
+}
+
+.recent-box:has(.grievance-table) {
+  overflow-x: auto;
+}
+
+.grievance-table th {
+  padding: 17px 15px;
+  background: #f4f6fc;
+  color: #6c7892;
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.grievance-table td {
+  padding: 18px 15px;
+  color: #485571;
+  font-size: 13px;
+  border-bottom: 1px solid #edf0f6;
+}
+
+.grievance-table tbody tr:hover {
+  background: #f8f9ff;
+}
+
+.pending-status {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #fff3d8;
+  color: #b77a17;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* CATEGORY LIST */
+
+.category-list {
+  margin: 22px 0;
+}
+
+.category-list p {
+  padding: 15px 17px;
+  margin-bottom: 9px;
+  background: #f6f7fc;
+  border-radius: 10px;
+  border: 1px solid #edf0f7;
+  color: #53617d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+  .login-container {
+    padding: 35px 5%;
+  }
+
+  .login-container::before {
+    left: 5%;
+    font-size: 42px;
+  }
+
+  .login-container::after {
+    left: 5.3%;
+    font-size: 13px;
+  }
+
+  .student-sidebar,
+  .admin-sidebar {
+    width: 220px;
+  }
+
+  .student-content,
+  .admin-content {
+    padding: 30px 25px;
+  }
+
+  .dashboard-cards {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .login-container {
+    justify-content: center;
+    padding: 22px;
+  }
+
+  .login-container::before,
+  .login-container::after {
+    display: none;
+  }
+
+  .login-box {
+    padding: 30px 24px;
+  }
+
+  .student-layout,
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .student-sidebar,
+  .admin-sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .student-sidebar h2,
+  .admin-sidebar h2 {
+    padding-bottom: 15px;
+    margin-bottom: 12px;
+  }
+
+  .student-sidebar button,
+  .admin-sidebar button {
+    display: inline-block;
+    width: auto;
+    margin: 3px;
+    padding: 11px;
+  }
+
+  .student-content,
+  .admin-content {
+    padding: 25px 17px;
+  }
+
+  .student-content h1,
+  .admin-content h1 {
+    font-size: 25px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 135px;
+  }
+
+  .grievance-form,
+  .recent-box {
+    padding: 21px;
+  }
+}
